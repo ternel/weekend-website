@@ -12,6 +12,7 @@ class DefaultControllerTest extends WebTestCase
         $client->request('GET', '/');
 
         $this->assertResponseIsSuccessful();
+        $this->assertResponseHeaderSame('Cache-Control', 'public, s-maxage=60');
     }
 
     public function testApi(): void
@@ -20,5 +21,6 @@ class DefaultControllerTest extends WebTestCase
         $client->request('GET', '/api');
 
         $this->assertResponseIsSuccessful();
+        $this->assertResponseHeaderSame('Cache-Control', 'public, s-maxage=60');
     }
 }
